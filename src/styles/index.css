@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { @apply antialiased; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-300 rounded-full hover:bg-slate-400; }
+  ::selection { @apply bg-brand-200/60; }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-md border border-slate-200/80 rounded-xl shadow-sm;
+  }
+  .btn-primary {
+    @apply px-4 py-2.5 bg-brand-600 text-white font-medium rounded-lg
+           hover:bg-brand-700 active:bg-brand-800
+           transition-all duration-150 shadow-sm shadow-brand-600/20
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply px-3 py-2 text-ink-muted rounded-lg hover:bg-surface-hover
+           transition-colors duration-150;
+  }
+  .input-base {
+    @apply w-full px-3 py-2.5 bg-white border border-slate-200 rounded-lg
+           text-sm placeholder:text-ink-faint
+           focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400
+           transition-all duration-150;
+  }
+  .chat-bubble-user {
+    @apply ml-auto max-w-[80%] bg-brand-600 text-white px-4 py-3 rounded-2xl rounded-br-md;
+  }
+  .chat-bubble-ai {
+    @apply mr-auto max-w-[80%] bg-slate-100 text-ink px-4 py-3 rounded-2xl rounded-bl-md;
+  }
+  /* 可拖拽分栏把手：悬停与拖动时高亮 */
+  [data-resize-handle] {
+    cursor: col-resize;
+  }
+  [data-resize-handle-active] {
+    cursor: col-resize;
+  }
+}
